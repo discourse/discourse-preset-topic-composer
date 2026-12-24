@@ -68,7 +68,7 @@ RSpec.describe "Preset Topic Composer | preset topic creation" do
   end
 
   describe "with plugin enabled" do
-    it "should replace new topic button with new topic button preset" do
+    it "replaces new topic button with new topic button preset" do
       visit "/"
       preset_dropdown = PageObjects::Components::PresetTopicDropdown.new
 
@@ -89,7 +89,7 @@ RSpec.describe "Preset Topic Composer | preset topic creation" do
       expect(preset_input.get_first_label).to eq(tag1.name)
     end
 
-    it "should be able to fetch only visible buttons" do
+    it "is able to fetch only visible buttons" do
       normal_user = Fabricate(:user)
       sign_in(normal_user)
       visit "/"
@@ -106,7 +106,7 @@ RSpec.describe "Preset Topic Composer | preset topic creation" do
       expect(page).to have_text("New Question3")
     end
 
-    it "should create a topic with a preset" do
+    it "creates a topic with a preset" do
       visit "/"
       preset_dropdown = PageObjects::Components::PresetTopicDropdown.new
       preset_dropdown.select("New Question2")
@@ -126,7 +126,7 @@ RSpec.describe "Preset Topic Composer | preset topic creation" do
       expect(page).to have_text(tag1.name)
     end
 
-    it "should create a topic with a preset and a tag synonym" do
+    it "creates a topic with a preset and a tag synonym" do
       visit "/"
       preset_dropdown = PageObjects::Components::PresetTopicDropdown.new
       preset_dropdown.select("New Question2")
@@ -146,7 +146,7 @@ RSpec.describe "Preset Topic Composer | preset topic creation" do
       expect(page).to have_text(tag1.name)
     end
 
-    it "should create a topic with a preset and multiple tags" do
+    it "creates a topic with a preset and multiple tags" do
       visit "/"
       preset_dropdown = PageObjects::Components::PresetTopicDropdown.new
       preset_dropdown.select("New Question3")
@@ -168,7 +168,7 @@ RSpec.describe "Preset Topic Composer | preset topic creation" do
       expect(page).to have_text(tag2.name)
     end
 
-    it "should warn and make border red if tag is not filled" do
+    it "warns and make border red if tag is not filled" do
       visit "/"
       preset_dropdown = PageObjects::Components::PresetTopicDropdown.new
       preset_dropdown.select("New Question3")
@@ -224,7 +224,7 @@ RSpec.describe "Preset Topic Composer | preset topic creation" do
       expect(preset_input.get_first_label).to eq(tag1.name)
     end
 
-    it "should add is-selected class to the button when in matching url" do
+    it "adds is-selected class to the button when in matching url" do
       visit tag1.url
       PageObjects::Components::PresetTopicDropdown.new.button.click
 
@@ -232,7 +232,7 @@ RSpec.describe "Preset Topic Composer | preset topic creation" do
       expect(button).to have_text("New Question2")
     end
 
-    it "should add is-selected class to the button when in matching url and ignores casing" do
+    it "adds is-selected class to the button when in matching url and ignores casing" do
       tag = "#{tag1.name}".upcase
       visit "/tag/#{tag}"
       PageObjects::Components::PresetTopicDropdown.new.button.click
@@ -241,7 +241,7 @@ RSpec.describe "Preset Topic Composer | preset topic creation" do
       expect(button).to have_text("New Question2")
     end
 
-    it "should add is-selected class to the button when in categoryId" do
+    it "adds is-selected class to the button when in categoryId" do
       visit "/c/#{cat.slug}"
       PageObjects::Components::PresetTopicDropdown.new.button.click
 
@@ -255,7 +255,7 @@ RSpec.describe "Preset Topic Composer | preset topic creation" do
     context "with show_new_topic_button_only_on_categories enabled" do
       before { SiteSetting.show_new_topic_button_only_on_categories = true }
 
-      it "should show the new topic button only on categories" do
+      it "shows the new topic button only on categories" do
         visit tag1.url
         expect(page).to_not have_css(".new-topic-dropdown")
 
@@ -267,7 +267,7 @@ RSpec.describe "Preset Topic Composer | preset topic creation" do
     context "with hide_unmatched_composer_presets enabled" do
       before { SiteSetting.hide_unmatched_composer_presets = true }
 
-      it "should hide unmatched composer presets" do
+      it "hides unmatched composer presets" do
         visit tag1.url
         expect(page).to have_css(".new-topic-dropdown")
 
@@ -298,7 +298,7 @@ RSpec.describe "Preset Topic Composer | preset topic creation" do
       expect(preset_input.get_first_list_options.first.text).to eq(tag_synonym_for_tag1.name)
     end
 
-    it "should not create a topic with a preset and outside tags" do
+    it "does not create a topic with a preset and outside tags" do
       non_related_category = Fabricate(:category)
       visit "/c/#{non_related_category.slug}"
 
@@ -345,7 +345,7 @@ RSpec.describe "Preset Topic Composer | preset topic creation" do
     describe "as a user with a restricted category" do
       before { sign_in(user) }
 
-      it "should always show the new topic button" do
+      it "alwayses show the new topic button" do
         visit "/c/#{restricted_category.slug}"
         expect(page).to have_css(".new-topic-dropdown")
         expect(page).to have_text("New Topic")
