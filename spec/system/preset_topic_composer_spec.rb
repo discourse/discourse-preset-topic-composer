@@ -168,7 +168,7 @@ RSpec.describe "Preset Topic Composer | preset topic creation" do
       expect(page).to have_text(tag2.name)
     end
 
-    it "warns and make border red if tag is not filled" do
+    it "warns and makes the border red if tag is not filled" do
       visit "/"
       preset_dropdown = PageObjects::Components::PresetTopicDropdown.new
       preset_dropdown.select("New Question3")
@@ -345,7 +345,7 @@ RSpec.describe "Preset Topic Composer | preset topic creation" do
     describe "as a user with a restricted category" do
       before { sign_in(user) }
 
-      it "alwayses show the new topic button" do
+      it "always shows the new topic button" do
         visit "/c/#{restricted_category.slug}"
         expect(page).to have_css(".new-topic-dropdown")
         expect(page).to have_text("New Topic")
